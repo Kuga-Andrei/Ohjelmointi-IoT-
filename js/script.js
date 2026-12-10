@@ -6,9 +6,9 @@ google.charts.setOnLoadCallback(() => {
 
 const people = [
     { id: 1, name: 'Andrei' },
-    { id: 2, name: 'Sveta' },
-    { id: 3, name: 'Nadja' },
-    { id: 4, name: 'Artem' }
+    { id: 2, name: 'Maija' },
+    { id: 3, name: 'Sonja' },
+    { id: 4, name: 'Aapo' }
 ];
 const CHANNEL_ID = '3613745';
 const READ_KEY = 'GNUGWLDU09EX7YQ3';
@@ -277,7 +277,7 @@ function renderTimeline(chosen) {
                 interval.state === 1 ? 'Kotona' : 'Poissa',
                 interval.start,
                 interval.end,
-                interval.state === 1 ? 'color: #20a477' : 'color: #e27a62'
+                interval.state === 1 ? 'color: #e27a62' : 'color: #20a477'
             ]);
         }
     }
