@@ -267,17 +267,17 @@ function renderTimeline(chosen) {
     const table = new google.visualization.DataTable();
     table.addColumn({ type: 'string', label: 'Henkilö' });
     table.addColumn({ type: 'string', label: 'Tila' });
+    table.addColumn({ type: 'string', role: 'style' });
     table.addColumn({ type: 'date', label: 'Alkaa' });
     table.addColumn({ type: 'date', label: 'Päättyy' });
-    table.addColumn({ type: 'string', role: 'style' });
     for (const person of chosen) {
         for (const interval of person.intervals) {
             table.addRow([
                 person.name,
                 interval.state === 1 ? 'Kotona' : 'Poissa',
+                interval.state === 1 ? 'color: #20a477' : 'color: #e27a62',
                 interval.start,
                 interval.end,
-                interval.state === 1 ? 'color: #e27a62' : 'color: #20a477'
             ]);
         }
     }
