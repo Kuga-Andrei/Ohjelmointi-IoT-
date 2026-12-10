@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kotonaoloseuranta</title>
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Kotonaoloseuranta</h1>
+        <p>Näe milloin jokainen oli kotona.</p>
+    </header>
+
+    <main>
+        <section class="panel" aria-labelledby="current-status-title">
+            <h2 id="current-status-title">Tämänhetkinen tila</h2>
+            <p class="subtle">Viimeisin tunnettu tila ja tieto siitä, milloin se alkoi.</p>
+            <div id="current-status" class="status-cards" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+            <h2>ThingSpeak-yhteys ja aikaväli</h2>
+            <form id="filters" class="controls">
+                <label>Henkilö
+                    <select id="person">
+                        <option value="all">Kaikki</option>
+                        <option value="1">Andrei</option>
+                        <option value="2">Sveta</option>
+                        <option value="3">Nadja</option>
+                        <option value="4">Artem</option>
+                    </select>
+                </label>
+                <label>Päivä
+                    <input id="day" type="date" required>
+                </label>
+                <label>Alkaen
+                    <input id="from-time" type="time" value="00:00" required>
+                </label>
+                <label>Päättyen
+                    <input id="to-time" type="time" value="23:59" required>
+                </label>
+                <button type="submit">Hae tiedot</button>
+            </form>
+            <p class="hint">Kanava 3613745. Tila 1 (avain koukussa) tarkoittaa kotona ja tila 0 poissa.</p>
+            <p id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Kotonaolo valittuna aikana</h2>
+            <div id="timeline" class="chart" aria-label="Kotona- ja poissaoloajat aikajanalla"></div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
